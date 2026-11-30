@@ -90,8 +90,8 @@ body.rtl .tacotoc-number {
 	border: 1px solid #e2e8f0;
 	cursor: pointer;
 	padding: 0;
-	width: 20px;
-	height: 20px;
+	width: 15px;
+	height: 15px;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -102,9 +102,9 @@ body.rtl .tacotoc-number {
 	border-radius: 6px;
 	margin-right: 8px;
 	transition: all 0.2s ease;
-	    position: absolute;
-    left: -25px;
-    top: 4px;
+	position: absolute;
+	left: -16px;
+	top: 6px;
 }
 
 .tacotoc-toggle:hover {
@@ -166,6 +166,8 @@ body.rtl .tacotoc-wrapper ol li.active {
 body.rtl .tacotoc-toggle {
 	margin-right: 0;
 	margin-left: 8px;
+	left: auto;
+	right: -16px;
 }
 
 body.rtl .tacotoc-h2 {

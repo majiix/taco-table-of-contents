@@ -51,3 +51,8 @@ step 8:
 2- Added Mobile Default State setting (tacotoc_mobile_collapsed) in includes/admin.php and localized it in includes/frontend.php.
 3- Implemented mobile collapsible toggle (+ / -) on .tacotoc-title for <= 768px viewports in assets/js/taco-toc.js and assets/css/taco-toc.css.
 4- Bumped plugin version to 1.10.2 in taco-table-of-contents.php, constants, readme.txt, and docs/changelog.md.
+
+step 9:
+1- Adjusted .tacotoc-toggle dimensions (15px x 15px) and positioning (left: -16px, top: 6px) in assets/css/taco-toc.css.
+2- Added RTL right-side positioning (left: auto, right: -16px) for body.rtl .tacotoc-toggle.
+3- Bumped plugin version to 1.10.3 in taco-table-of-contents.php, constants, readme.txt, and docs/changelog.md.
