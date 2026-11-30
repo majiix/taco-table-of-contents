@@ -104,6 +104,17 @@ function tacotoc_register_settings() {
 		)
 	);
 
+	// Register Mobile Collapsed setting.
+	register_setting(
+		'tacotoc_options_group',
+		'tacotoc_mobile_collapsed',
+		array(
+			'type'              => 'integer',
+			'sanitize_callback' => 'tacotoc_sanitize_checkbox',
+			'default'           => 1,
+		)
+	);
+
 	add_settings_section(
 		'tacotoc_main_section',
 		__( 'Configuration', 'taco-table-of-contents' ),
@@ -123,6 +134,14 @@ function tacotoc_register_settings() {
 		'tacotoc_clean_urls',
 		__( 'Clean URLs & SEO Mode', 'taco-table-of-contents' ),
 		'tacotoc_clean_urls_field_render',
+		'tacotoc-settings-page',
+		'tacotoc_main_section'
+	);
+
+	add_settings_field(
+		'tacotoc_mobile_collapsed',
+		__( 'Mobile Default State', 'taco-table-of-contents' ),
+		'tacotoc_mobile_collapsed_field_render',
 		'tacotoc-settings-page',
 		'tacotoc_main_section'
 	);
@@ -359,6 +378,25 @@ function tacotoc_clean_urls_field_render() {
 	</label>
 	<p class="description">
 		<?php esc_html_e( 'Eliminates URL anchor fragment indexation and keyword cannibalization by keeping the browser address bar clean when navigating Table of Contents sections.', 'taco-table-of-contents' ); ?>
+	</p>
+	<?php
+}
+
+/**
+ * Render the checkbox for Mobile Default State.
+ *
+ * @since 1.10.2
+ * @return void
+ */
+function tacotoc_mobile_collapsed_field_render() {
+	$option = (bool) get_option( 'tacotoc_mobile_collapsed', 1 );
+	?>
+	<label class="tacotoc-checkbox-label">
+		<input type="checkbox" name="tacotoc_mobile_collapsed" value="1" <?php checked( $option ); ?>>
+		<?php esc_html_e( 'Collapse Table of Contents by default on mobile (<= 768px)', 'taco-table-of-contents' ); ?>
+	</label>
+	<p class="description">
+		<?php esc_html_e( 'Hides the Table of Contents list on mobile screens until the user clicks the title bar.', 'taco-table-of-contents' ); ?>
 	</p>
 	<?php
 }

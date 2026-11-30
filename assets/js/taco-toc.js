@@ -26,6 +26,10 @@
 			? Boolean(tacotoc_config.cleanUrls)
 			: true;
 
+		const mobileCollapsed = (typeof tacotoc_config !== 'undefined' && typeof tacotoc_config.mobileCollapsed !== 'undefined')
+			? Boolean(tacotoc_config.mobileCollapsed)
+			: true;
+
 		const collapsibleTags = collapsibleSelector ? collapsibleSelector.split(',').map(t => t.trim().toLowerCase()) : [];
 
 		let container = null;
@@ -169,11 +173,56 @@
 
 			const tocTitle = document.createElement('div');
 			tocTitle.className = 'tacotoc-title';
-			tocTitle.innerText = (typeof tacotoc_config !== 'undefined' && tacotoc_config.title)
+
+			const tocTitleText = document.createElement('span');
+			tocTitleText.className = 'tacotoc-title-text';
+			tocTitleText.textContent = (typeof tacotoc_config !== 'undefined' && tacotoc_config.title)
 				? tacotoc_config.title
 				: 'Table of Contents';
+			tocTitle.appendChild(tocTitleText);
 
 			tocContainer.appendChild(tocTitle);
+
+			if (mobileCollapsed && typeof window.matchMedia === 'function') {
+				tocContainer.classList.add('tacotoc-mobile-collapsible');
+
+				const mobileToggleBtn = document.createElement('button');
+				mobileToggleBtn.type = 'button';
+				mobileToggleBtn.className = 'tacotoc-mobile-toggle';
+				mobileToggleBtn.setAttribute('aria-expanded', 'false');
+				mobileToggleBtn.setAttribute('aria-label', 'Toggle Table of Contents');
+
+				const mobileIcon = document.createElement('span');
+				mobileIcon.className = 'tacotoc-mobile-toggle-icon';
+				mobileIcon.innerHTML = '&plus;';
+				mobileToggleBtn.appendChild(mobileIcon);
+				tocTitle.appendChild(mobileToggleBtn);
+
+				const mobileMediaQuery = window.matchMedia('(max-width: 768px)');
+				let isMobileExpanded = false;
+
+				function syncMobileState() {
+					const isMobile = mobileMediaQuery.matches;
+					const isCollapsed = isMobile && !isMobileExpanded;
+					tocContainer.classList.toggle('tacotoc-mobile-collapsed', isCollapsed);
+					mobileToggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
+					mobileIcon.innerHTML = isCollapsed ? '&plus;' : '&minus;';
+				}
+
+				tocTitle.addEventListener('click', function() {
+					if (!mobileMediaQuery.matches) {
+						return;
+					}
+					isMobileExpanded = !isMobileExpanded;
+					syncMobileState();
+				});
+
+				if (typeof mobileMediaQuery.addEventListener === 'function') {
+					mobileMediaQuery.addEventListener('change', syncMobileState);
+				}
+
+				syncMobileState();
+			}
 
 			const tocList = document.createElement('ol');
 			tocContainer.appendChild(tocList);

@@ -27,6 +27,7 @@ Taco Table of Contents is a lightweight, performance-focused WordPress plugin th
 - **Flexible Placement**: Automatic insertion before/after post content, or manual placement using `[taco_toc]`.
 - **Skeleton Loader**: Zero Cumulative Layout Shift (CLS) with lightweight animated placeholder skeletons.
 - **Collapsible Headings**: Interactive +/- toggles with selectable collapsible heading tiers.
+- **Mobile Default State**: Configurable mobile collapse option (`max-width: 768px`, collapsed by default) that hides `.tacotoc-wrapper ol` and adds a clickable `.tacotoc-title` bar with a `+`/`-` toggle button.
 - **Scroll Spy**: Tracks viewport position and highlights the currently read heading in the TOC.
 - **Clean URLs & SEO Mode**: Eliminates URL anchor fragment indexation and keyword cannibalization:
   - Intercepts clicks and performs offset-aware smooth scrolling without mutating the address bar.
