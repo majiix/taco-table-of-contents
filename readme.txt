@@ -3,7 +3,7 @@ Contributors: micromax2
 Tags: table of contents, toc, navigation, scroll,  contents
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.10.1
+Stable tag: 1.10.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -63,6 +63,11 @@ Check Settings > Taco TOC and ensure the "Content Selector" matches your theme's
 Yes, the shortcode will always work. If you use the shortcode on a page where auto-insert is also active, you might see two tables.
 
 == Changelog ==
+
+= 1.10.2 =
+
+* Feature: Added Mobile Default State setting to collapse the Table of Contents by default on mobile screens (<= 768px) with a clickable title bar and +/- toggle button.
+* Style: Reset .tacotoc-h2 horizontal margin indentation to 0.
 
 = 1.10.1 =
 

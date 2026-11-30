@@ -45,3 +45,9 @@ step 7:
 2- Updated Clean URLs setting label and description in includes/admin.php.
 3- Bumped plugin version to 1.10.1 in taco-table-of-contents.php, constants, readme.txt, and docs.
 4- Updated docs/features.md and docs/project.md to reflect removal of crawler nofollow hints.
+
+step 8:
+1- Reset .tacotoc-h2 horizontal margin indentation to 0 in assets/css/taco-toc.css.
+2- Added Mobile Default State setting (tacotoc_mobile_collapsed) in includes/admin.php and localized it in includes/frontend.php.
+3- Implemented mobile collapsible toggle (+ / -) on .tacotoc-title for <= 768px viewports in assets/js/taco-toc.js and assets/css/taco-toc.css.
+4- Bumped plugin version to 1.10.2 in taco-table-of-contents.php, constants, readme.txt, and docs/changelog.md.
