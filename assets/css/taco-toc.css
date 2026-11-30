@@ -90,8 +90,8 @@ body.rtl .tacotoc-number {
 	border: 1px solid #e2e8f0;
 	cursor: pointer;
 	padding: 0;
-	width: 15px;
-	height: 15px;
+	width: 12px;
+	height: 20px;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -104,7 +104,7 @@ body.rtl .tacotoc-number {
 	transition: all 0.2s ease;
 	position: absolute;
 	left: -16px;
-	top: 6px;
+	top: 4px;
 }
 
 .tacotoc-toggle:hover {
