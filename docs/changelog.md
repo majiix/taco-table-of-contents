@@ -60,3 +60,8 @@ step 9:
 step 10:
 1- Adjusted .tacotoc-toggle dimensions (width: 12px, height: 20px) and top offset (top: 4px) in assets/css/taco-toc.css.
 2- Bumped plugin version to 1.10.4 in taco-table-of-contents.php, constants, readme.txt, and docs/changelog.md.
+
+step 11:
+1- Audited codebase against WordPress 7.2.0 Field Guide specifications with no compatibility issues found.
+2- Updated "Tested up to" WordPress version to 7.2 in readme.txt and docs/overview.md.
+3- Bumped plugin version to 1.10.5 in taco-table-of-contents.php, constants, readme.txt, and docs/changelog.md.
